@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>من صفات الرسول محمد صلى الله عليه وسلم — قراءة تفاعلية في الشمائل والأخلاق والخصائص</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@600&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta style) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-white: #fdfaf5;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --border-featured: #c98a6b;
+      --border-emerald: #b5d6c9;
+      --border-secondary-btn: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3c1b;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ead7;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fae8e8;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Semantic & Focus */
+      --positive: #1d6356;
+      --warning: #8f6524;
+      --focus: #b84a24;
+
+      /* Fonts (Arabic families listed first per RTL guidelines) */
+      --font-headline: 'Amiri', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.84rem);
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+      --focus-ring: 0 0 0 3px rgb(184 74 36 / 0.28);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      scroll-behavior: smooth;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-ring);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      line-height: 1.3;
+      color: var(--on-surface);
+      margin-bottom: var(--space-sm);
+    }
+    .section-heading em {
+      font-style: normal;
+      color: var(--primary);
+    }
+    .section-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin-bottom: var(--space-xl);
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Badges & Pills */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--border-emerald);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: var(--warm-hairline);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Ornament Rule */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Hero Section */
+    .hero-block {
+      text-align: center;
+      padding: var(--space-xl) var(--space-md) var(--space-lg);
+    }
+    .hero-block .section-lede {
+      margin-inline: auto;
+      margin-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm) var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      margin-top: var(--space-md);
+    }
+
+    /* Riad Arch Metric Cards */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .arch-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+    }
+    .arch-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .arch-card-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+    }
+    .arch-card.is-featured .arch-card-num {
+      color: var(--on-primary-container);
+    }
+    .arch-card-caption {
+      font-size: 0.875rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    /* Quick Jump Navigation */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xl);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-secondary-btn);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--border-secondary-btn);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+    .btn-filter {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-filter:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-filter.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Section Containers */
+    .band-surface {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--warm-hairline);
+    }
+    .panel-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .panel-white {
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+
+    /* Section 1: Physical Explorer */
+    .physical-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .zone-diagram-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .zone-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      margin: var(--space-md) auto 0;
+    }
+    .zone-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .zone-node rect.zone-box {
+      fill: var(--surface-white);
+      stroke: var(--outline-variant);
+      stroke-width: 1.5;
+      transition: fill var(--dur-micro) var(--ease-out), stroke var(--dur-micro) var(--ease-out);
+    }
+    .zone-node:hover rect.zone-box {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+    }
+    .zone-node.is-active rect.zone-box {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 2;
+    }
+    .zone-node text.zone-title {
+      font-family: var(--font-headline);
+      font-size: 16px;
+      font-weight: 700;
+      fill: var(--on-surface);
+    }
+    .zone-node text.zone-sub {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: var(--on-surface-variant);
+    }
+    .zone-node.is-active text.zone-title {
+      fill: var(--on-primary-container);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+      align-items: center;
+    }
+
+    .trait-pills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .trait-pill {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .trait-pill:hover {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .trait-pill.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .trait-pill .trait-num {
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
+    .trait-detail-card {
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-inline-start: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .trait-detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .trait-detail-title {
+      font-family: var(--font-headline);
+      font-size: 1.65rem;
+      color: var(--on-surface);
+    }
+    .detail-subbox {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+    }
+    .detail-subbox.is-hadith {
+      background: var(--tertiary-container);
+      border-color: var(--border-emerald);
+      color: var(--on-tertiary-container);
+    }
+    .detail-subbox-label {
+      display: block;
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+    .detail-subbox.is-hadith .detail-subbox-label {
+      color: var(--on-tertiary-container);
+    }
+    .trait-nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--warm-hairline);
+    }
+
+    /* Collapsible full table */
+    .disclosure-box {
+      margin-top: var(--space-xl);
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+    }
+    .disclosure-box summary {
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    .disclosure-box summary::-webkit-details-marker {
+      display: none;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    table.trait-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    table.trait-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    table.trait-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+      font-size: 0.94rem;
+    }
+    table.trait-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Section 2: Moral Pillars */
+    .moral-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .virtues-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .virtue-btn {
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .virtue-btn:hover {
+      background: var(--primary-container);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .virtue-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .virtue-btn-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .virtue-btn-tag {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .virtue-btn.is-active .virtue-btn-tag {
+      color: var(--primary-container);
+    }
+
+    .daily-conduct-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .conduct-mini {
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .conduct-mini h4 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+    .conduct-mini p {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 3: Names & Brick Parable */
+    .names-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .name-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md);
+      text-align: center;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .name-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .name-card.is-active {
+      background: var(--primary-container);
+      border-color: var(--border-featured);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .name-card-word {
+      font-family: var(--font-headline);
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      display: block;
+    }
+    .name-card.is-active .name-card-word {
+      color: var(--on-primary-container);
+    }
+    .name-card-role {
+      font-size: 0.84rem;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+
+    .virtues-arch-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: center;
+      margin-top: var(--space-xl);
+    }
+    .brick-svg-wrap {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      text-align: center;
+    }
+    .brick-svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto var(--space-md);
+    }
+    .cornerstone-group {
+      transition: transform var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+    }
+    .cornerstone-group.is-missing {
+      transform: translate(-36px, -28px);
+      opacity: 0.45;
+    }
+    .cornerstone-group.is-placed {
+      transform: translate(0, 0);
+      opacity: 1;
+    }
+
+    .virtue-list-six {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .virtue-item-six {
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .virtue-item-six strong {
+      color: var(--primary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Section 4: Distinctions & Interactive Lab */
+    .distinction-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .distinction-col {
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .distinction-col h3 {
+      font-size: 1.35rem;
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+    }
+    .distinction-col ul {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .distinction-col li {
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    .lab-panel {
+      background: var(--surface-white);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .lab-items-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-item {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .lab-item-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .lab-item-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .lab-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .lab-choice {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--border-secondary-btn);
+      background: var(--surface-white);
+      color: var(--on-surface);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lab-choice:hover {
+      background: var(--surface-container);
+    }
+    .lab-choice.is-chosen-right {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .lab-choice.is-chosen-wrong {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .lab-feedback {
+      font-size: 0.9rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .lab-feedback.is-visible {
+      display: block;
+    }
+    .lab-feedback.is-correct {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .lab-feedback.is-incorrect {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    /* Section 5: Poetry & Closing */
+    .verse-panel {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-inline-start: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+    }
+    .poetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md) var(--space-xl);
+      margin-block: var(--space-lg);
+    }
+    .bayt {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      line-height: 1.85;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-white);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+    }
+    .bayt-hemistich {
+      display: block;
+    }
+    .bayt-hemistich.second {
+      text-align: left;
+      color: var(--primary);
+    }
+
+    .colophon-footer {
+      text-align: center;
+      padding: var(--space-xl) var(--space-md) var(--space-2xl);
+      border-top: var(--warm-hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+    .colophon-footer p {
+      margin-inline: auto;
+    }
+
+    /* Container queries for component-level adaptation */
+    .adaptive-wrap {
+      container-type: inline-size;
+    }
+    @container (max-width: 620px) {
+      .physical-layout,
+      .moral-layout,
+      .virtues-arch-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Page-level responsive breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .band-surface,
+      .lab-panel,
+      .verse-panel {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .physical-layout,
+      .moral-layout,
+      .virtues-arch-layout {
+        grid-template-columns: 1fr;
+      }
+      .bayt-hemistich.second {
+        text-align: right;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO SECTION -->
+    <header class="hero-block">
+      <span class="badge-emerald">رسالة علمية تربوية · مشروع طلبة جمعية الشهاب الساحلي</span>
+      <h1 class="title" style="margin-top: var(--space-md);">
+        من صفات الرسول <em>محمد</em> صلى الله عليه وسلم
+      </h1>
+      <p class="section-lede">
+        قراءة تفاعلية منظّمة في الشمائل الخَلقية، ومكارم الأخلاق، والأسماء النبوية والفضائل،
+        وضوابط التمييز بين ما اختُصّ به النبي ﷺ وما يُقتدى به في السلوك اليومي.
+      </p>
+
+      <div class="ornament-rule" aria-hidden="true">
+        <span>◆</span>
+        <span>الشمائل المحمدية</span>
+        <span>◆</span>
+      </div>
+
+      <div class="arch-grid">
+        <a href="#section-physical" class="arch-card is-featured">
+          <span class="arch-card-label">الشمائل الخَلقية</span>
+          <span class="arch-card-num">٢٦</span>
+          <span class="arch-card-caption">صفة موصوفة من الرأس إلى القدم</span>
+        </a>
+        <a href="#section-moral" class="arch-card">
+          <span class="arch-card-label">مكارم الأخلاق</span>
+          <span class="arch-card-num">١٠</span>
+          <span class="arch-card-caption">ركائز خُلقية بشواهدها المأثورة</span>
+        </a>
+        <a href="#section-names" class="arch-card">
+          <span class="arch-card-label">الأسماء الجامعة</span>
+          <span class="arch-card-num">٥</span>
+          <span class="arch-card-caption">محمد وأحمد والماحي والحاشر والعاقب</span>
+        </a>
+        <a href="#section-distinctions" class="arch-card">
+          <span class="arch-card-label">الاقتداء والخصائص</span>
+          <span class="arch-card-num">٨</span>
+          <span class="arch-card-caption">مواقف تطبيقية للتمييز والفهم</span>
+        </a>
+      </div>
+
+      <nav class="chapter-nav" aria-label="أقسام الرسالة">
+        <a class="nav-pill" href="#section-physical">١. الصفات الخَلقية</a>
+        <a class="nav-pill" href="#section-moral">٢. الصفات الخُلقية</a>
+        <a class="nav-pill" href="#section-names">٣. الأسماء والفضائل</a>
+        <a class="nav-pill" href="#section-distinctions">٤. الخصائص والاقتداء</a>
+        <a class="nav-pill" href="#section-poetry">٥. المديح والخاتمة</a>
+      </nav>
+
+      <div class="hero-meta">
+        <span>إعداد الطالب: لخضر بلحسن</span>
+        <span>•</span>
+        <span>السواحلية — ٠٧ شعبان ١٤٤٦ هـ / ٠٦ فيفري ٢٠٢٥ م</span>
+      </div>
+    </header>
+
+    <!-- SECTION 1: PHYSICAL TRAITS -->
+    <section id="section-physical" class="adaptive-wrap" aria-labelledby="heading-physical">
+      <span class="kicker">القسم الأول · الوصف الجسدي الدقيق</span>
+      <h2 id="heading-physical" class="section-heading">
+        الشمائل الخَلقية: <em>تناسبُ الأعضاء</em> وإشراقة كالشمس والقمر
+      </h2>
+      <p class="section-lede">
+        جمع الصحابة رضي الله عنهم وصفاً دقيقاً لخلقة النبي ﷺ، فأجمعوا على كمال تناسق أعضائه
+        وقوته وبهائه. استكشف الصفات الست والعشرين عبر المناطق الأربع أو تصفّح كل صفة وشاهدها الحديثي.
+      </p>
+
+      <div class="physical-layout">
+        <!-- Geometric Zonal Navigator (Non-figurative) -->
+        <div class="zone-diagram-card">
+          <strong style="font-family: var(--font-headline); font-size: 1.3rem;">دليل المناطق الخَلقية</strong>
+          <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+            اختر منطقة لتصفية الصفات التابعة لها ومعاينة معاني مفرداتها وأسانيدها.
+          </p>
+
+          <svg class="zone-svg" viewBox="0 0 320 400" role="img" aria-label="توزيع الصفات الخلقية على أربع مناطق">
+            <line x1="160" y1="24" x2="160" y2="376" stroke="var(--data-3)" stroke-width="2" stroke-dasharray="4 4"></line>
+            <circle cx="160" cy="18" r="5" fill="var(--primary)"></circle>
+            <circle cx="160" cy="382" r="5" fill="var(--tertiary)"></circle>
+
+            <g id="svg-zone-head" class="zone-node is-active" onclick="setPhysicalZone('head')">
+              <rect class="zone-box" x="24" y="34" width="272" height="72" rx="16"></rect>
+              <text class="zone-title" x="160" y="64" text-anchor="middle">١. الرأس والوجه والحواس</text>
+              <text class="zone-sub" x="160" y="88" text-anchor="middle">١٢ صفة: الوجه، العينان، الفم، اللحية، الشَّعْر…</text>
+            </g>
+
+            <g id="svg-zone-torso" class="zone-node" onclick="setPhysicalZone('torso')">
+              <rect class="zone-box" x="24" y="124" width="272" height="72" rx="16"></rect>
+              <text class="zone-title" x="160" y="154" text-anchor="middle">٢. العنق والمنكبان والجذع</text>
+              <text class="zone-sub" x="160" y="178" text-anchor="middle">٦ صفات: العنق، المنكبان وخاتم النبوة، الصدر، البطن…</text>
+            </g>
+
+            <g id="svg-zone-limbs" class="zone-node" onclick="setPhysicalZone('limbs')">
+              <rect class="zone-box" x="24" y="214" width="272" height="72" rx="16"></rect>
+              <text class="zone-title" x="160" y="244" text-anchor="middle">٣. الذراعان والكفّان والقدمان</text>
+              <text class="zone-sub" x="160" y="268" text-anchor="middle">٥ صفات: الذراعان، الكفّان، الأصابع، الركبتان، القدمان</text>
+            </g>
+
+            <g id="svg-zone-general" class="zone-node" onclick="setPhysicalZone('general')">
+              <rect class="zone-box" x="24" y="304" width="272" height="72" rx="16"></rect>
+              <text class="zone-title" x="160" y="334" text-anchor="middle">٤. اللون والقامة والأثر العام</text>
+              <text class="zone-sub" x="160" y="358" text-anchor="middle">٣ صفات: الأزهرية، مربوع القامة، عَرَقُه كاللؤلؤ</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Filter Bar + Trait Selector + Active Detail -->
+        <div>
+          <div class="filter-bar" role="group" aria-label="تصفية الصفات الخلقية">
+            <button type="button" class="btn-filter is-active" data-zone="all" onclick="setPhysicalZone('all')">الكل (٢٦)</button>
+            <button type="button" class="btn-filter" data-zone="head" onclick="setPhysicalZone('head')">الرأس والوجه (١٢)</button>
+            <button type="button" class="btn-filter" data-zone="torso" onclick="setPhysicalZone('torso')">الجذع والمنكبان (٦)</button>
+            <button type="button" class="btn-filter" data-zone="limbs" onclick="setPhysicalZone('limbs')">الأطراف (٥)</button>
+            <button type="button" class="btn-filter" data-zone="general" onclick="setPhysicalZone('general')">الهيئة العامة (٣)</button>
+          </div>
+
+          <div id="physical-pills" class="trait-pills-grid"></div>
+
+          <article id="physical-detail" class="trait-detail-card" aria-live="polite">
+            <div class="trait-detail-header">
+              <div>
+                <span id="detail-zone-badge" class="badge-emerald">الرأس والوجه</span>
+                <h3 id="detail-title" class="trait-detail-title" style="margin-top: var(--space-xs);">لونه</h3>
+              </div>
+              <span id="detail-index" class="badge-brass">١ / ٢٦</span>
+            </div>
+
+            <p id="detail-desc"></p>
+
+            <div id="detail-glossary-box" class="detail-subbox" style="display: none;">
+              <span class="detail-subbox-label">بيان المفردات والغريب</span>
+              <p id="detail-glossary"></p>
+            </div>
+
+            <div id="detail-hadith-box" class="detail-subbox is-hadith" style="display: none;">
+              <span class="detail-subbox-label">الشاهد والأثر الوارد في الرسالة</span>
+              <p id="detail-hadith"></p>
+            </div>
+
+            <div class="trait-nav-row">
+              <button type="button" class="btn btn-secondary" onclick="stepPhysicalTrait(-1)">الصفة السابقة</button>
+              <button type="button" class="btn btn-primary" onclick="stepPhysicalTrait(1)">الصفة التالية</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <details class="disclosure-box">
+        <summary>
+          <span>جدول الفهرسة الكامل للصفات الخَلقية الست والعشرين</span>
+          <span class="badge-brass">عرض / إخفاء الجدول</span>
+        </summary>
+        <div class="table-scroll">
+          <table class="trait-table">
+            <thead>
+              <tr>
+                <th>الصفة</th>
+                <th>المنطقة</th>
+                <th>الوصف الوارد في الرسالة</th>
+                <th>الشاهد / التوضيح</th>
+              </tr>
+            </thead>
+            <tbody id="physical-table-body"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 2: MORAL TRAITS -->
+    <section id="section-moral" class="band-surface adaptive-wrap" aria-labelledby="heading-moral">
+      <span class="kicker">القسم الثاني · السيرة الخُلقية والتعامل</span>
+      <h2 id="heading-moral" class="section-heading">
+        الأخلاق النبوية: <em>أحسن الناس عِشرةً</em> وأعظمهم رحمةً وصدقاً
+      </h2>
+      <p class="section-lede">
+        بُعث النبي ﷺ ليتمم مكارم الأخلاق؛ فجمع بين شجاعة القلب ولين الجانب، وبين هيبة النبوة وتواضع الخدمة في بيته ومع المساكين.
+      </p>
+
+      <div class="filter-bar" role="group" aria-label="تصنيف الصفات الخلقية">
+        <button type="button" class="btn-filter is-active" data-mcat="all" onclick="setMoralCategory('all')">جميع الركائز (١٠)</button>
+        <button type="button" class="btn-filter" data-mcat="social" onclick="setMoralCategory('social')">المعاملة والأسرة (٥)</button>
+        <button type="button" class="btn-filter" data-mcat="character" onclick="setMoralCategory('character')">الثبات والزهد والصدق (٥)</button>
+      </div>
+
+      <div class="moral-layout">
+        <div id="virtues-grid" class="virtues-grid"></div>
+
+        <article id="moral-detail" class="panel-white" aria-live="polite" style="border-inline-start: 4px solid var(--tertiary);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); padding-bottom: var(--space-sm); border-bottom: var(--warm-hairline);">
+            <h3 id="moral-title" style="font-size: 1.65rem;">الصدق والأمانة</h3>
+            <span id="moral-cat-badge" class="badge-emerald">الثبات والصدق</span>
+          </div>
+
+          <p id="moral-summary"></p>
+
+          <div class="detail-subbox">
+            <span class="detail-subbox-label">المظاهر والمواقف من السيرة</span>
+            <p id="moral-examples"></p>
+          </div>
+
+          <div id="moral-quote-box" class="detail-subbox is-hadith">
+            <span class="detail-subbox-label">الشاهد المأثور في الرسالة</span>
+            <p id="moral-quote"></p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Daily Conduct Summary Strip -->
+      <div class="daily-conduct-strip">
+        <div class="conduct-mini">
+          <h4>مع الأطفال والضعفاء</h4>
+          <p>كان يُلاعب الأطفال ويتعامل معهم بلطف، ويحب المساكين ويشاركهم في جنائزهم ولا يستحقر فقيراً أبداً.</p>
+        </div>
+        <div class="conduct-mini">
+          <h4>في بيته ومع الطعام</h4>
+          <p>كان يخدم أهل بيته، ولا يعيب طعاماً قط بل يأكل مما تيسر دون تكلّف، ويجيب دعوة من دعاه.</p>
+        </div>
+        <div class="conduct-mini">
+          <h4>في مجلسه وعفوه</h4>
+          <p>كان شديد الحياء، دائم العفو عمن أساء إليه، لا ينتقم لنفسه، وإنما يغضب لانتهاك حرمات الله.</p>
+        </div>
+        <div class="conduct-mini">
+          <h4>في الزهد والعلم بالله</h4>
+          <p>كان أكثر الناس علماً بالله تعالى، وأكثرهم سعياً للآخرة وزهداً في متاع الحياة الدنيا.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: NAMES & VIRTUES -->
+    <section id="section-names" class="adaptive-wrap" aria-labelledby="heading-names">
+      <span class="kicker">القسم الثالث · دلالات الأسماء ومقام التمام</span>
+      <h2 id="heading-names" class="section-heading">
+        الأسماء الخمسة الجامعة <em>ومَثَلُ اللبِنة</em> في بناء النبوة
+      </h2>
+      <p class="section-lede">
+        ثبت في صحيح مسلم عن جبير بن مطعم رضي الله عنه أن النبي ﷺ سمّى نفسه بخمسة أسماء تعبّر عن رسالته؛ انقر على كل اسم لمعرفة دلالته، ثم اختبر تشبيه البنيان النبوي.
+      </p>
+
+      <div id="names-row" class="names-row"></div>
+
+      <div id="name-detail-card" class="panel-white" aria-live="polite">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-sm);">
+          <h3 id="name-detail-title" style="font-size: 1.55rem; color: var(--primary);">مُحَمَّد</h3>
+          <span id="name-detail-source" class="badge-brass">القرآن الكريم وصحيح مسلم</span>
+        </div>
+        <p id="name-detail-meaning"></p>
+        <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+          توضيح الحافظ ابن حجر رحمه الله: «والذي يظهر أنه أراد أن لي خمسة أسماء أختص بها، لم يُسمَّ بها أحد قبلي، أو معظَّمة، أو مشهورة في الأمم الماضية، لا أنه أراد الحصر فيها».
+        </p>
+      </div>
+
+      <!-- Brick Arch Parable + 6 Virtues -->
+      <div class="virtues-arch-layout">
+        <div class="brick-svg-wrap">
+          <h3 style="font-size: 1.4rem; margin-bottom: var(--space-xs);">مَثَلُ البنيان واللبِنة الخاتمة</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+            من حديث النبي ﷺ: «فأنا اللبِنة، وأنا خاتم النبيين»
+          </p>
+
+          <svg class="brick-svg" viewBox="0 0 360 220" role="img" aria-label="تمثيل هندسي لحديث اللبنة التي أتمت بنيان الأنبياء">
+            <!-- Base wall bricks (earlier prophets) -->
+            <rect x="30" y="160" width="95" height="36" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <rect x="132" y="160" width="95" height="36" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <rect x="234" y="160" width="95" height="36" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+
+            <rect x="30" y="116" width="146" height="36" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <rect x="183" y="116" width="146" height="36" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"></rect>
+
+            <rect x="30" y="72" width="95" height="36" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+            <rect x="132" y="72" width="95" height="36" rx="4" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5"></rect>
+
+            <!-- Empty corner slot guide -->
+            <rect x="234" y="72" width="95" height="36" rx="4" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="5 4"></rect>
+
+            <!-- Top cornice -->
+            <rect x="65" y="34" width="230" height="28" rx="14" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="1.5"></rect>
+            <text x="180" y="53" text-anchor="middle" font-family="Noto Sans Arabic, sans-serif" font-size="13" font-weight="700" fill="var(--on-tertiary-container)">بنيان النبوة والرسالات السماوية</text>
+
+            <!-- Interactive Cornerstone Brick -->
+            <g id="cornerstone-brick" class="cornerstone-group is-missing">
+              <rect x="234" y="72" width="95" height="36" rx="4" fill="var(--primary)" stroke="var(--on-primary-container)" stroke-width="1.5"></rect>
+              <text x="281.5" y="95" text-anchor="middle" font-family="Noto Sans Arabic, sans-serif" font-size="12" font-weight="700" fill="var(--on-primary)">خاتم النبيين ﷺ</text>
+            </g>
+          </svg>
+
+          <button type="button" id="brick-toggle-btn" class="btn btn-primary" onclick="toggleCornerstone()">
+            وضع اللبِنة وإتمام البنيان
+          </button>
+          <p id="brick-status-text" style="font-size: 0.9rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+            البنيان في غاية الحسن والجمال، والناس يتعجبون من موضع اللبِنة الباقي.
+          </p>
+        </div>
+
+        <div class="virtue-list-six">
+          <div class="virtue-item-six">
+            <strong>١. خاتم النبيين</strong>
+            <span>«مَا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِنْ رِجَالِكُمْ وَلَكِنْ رَسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ».</span>
+          </div>
+          <div class="virtue-item-six">
+            <strong>٢. رحمة للعالمين</strong>
+            <span>«وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ» — رحمة شاملة للأمة وللإنسانية جمعاء.</span>
+          </div>
+          <div class="virtue-item-six">
+            <strong>٣. أكثر الأنبياء تبعاً وأول قارع لباب الجنة</strong>
+            <span>«أنا أكثر الأنبياء تبعاً يوم القيامة، وأنا أول من يقرع باب الجنة».</span>
+          </div>
+          <div class="virtue-item-six">
+            <strong>٤. أول شفيع وأكثر الأنبياء تصديقاً</strong>
+            <span>«أنا أول شفيع في الجنة، لم يُصدَّق نبي من الأنبياء ما صُدِّقت».</span>
+          </div>
+          <div class="virtue-item-six">
+            <strong>٥. خيار قرون بني آدم</strong>
+            <span>«بُعثت من خير قرون بني آدم قرناً فقرناً حتى كنت من القرن الذي كنت فيه».</span>
+          </div>
+          <div class="virtue-item-six">
+            <strong>٦. لبِنة التمام والكمال</strong>
+            <span>أُكمل برسالته صرح الأنبياء من قبله، فلا نبي بعده إلى يوم القيامة.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: DISTINCTIONS & EMULATION LAB -->
+    <section id="section-distinctions" class="band-surface adaptive-wrap" aria-labelledby="heading-distinctions">
+      <span class="kicker">القسم الرابع · الفهم الفقهي والتربوي</span>
+      <h2 id="heading-distinctions" class="section-heading">
+        بين <em>الخصائص النبوية</em> وواجب الاقتداء
+      </h2>
+      <p class="section-lede">
+        يتوجب على كل مسلم الاقتداء بالنبي ﷺ في أقواله وأفعاله وأخلاقه وسننه، باستثناء أمور محددة اختصه الله بها دون أمته.
+      </p>
+
+      <div class="distinction-columns">
+        <div class="distinction-col">
+          <h3 style="color: var(--primary);">أولاً: خصائص في العبادات والأحكام</h3>
+          <ul>
+            <li>وجوب صلاة الضحى، وصلاة الوتر، والتهجد، والسواك في حقه ﷺ.</li>
+            <li>النبوة والوحي، وعدم انقطاعه عن الصيام (الوصال).</li>
+            <li>الزواج بأكثر من أربع نسوة، وحرمة نكاح زوجاته من بعده.</li>
+            <li>عدم الإرث، وعدم الأخذ من الصدقة.</li>
+          </ul>
+        </div>
+        <div class="distinction-col">
+          <h3 style="color: var(--secondary);">ثانياً: خصائص في الآخرة والمعجزات</h3>
+          <ul>
+            <li>المقام المحمود والشفاعة العظمى يوم القيامة.</li>
+            <li>دخوله الجنة قبل سائر أهلها، وكونه خطيب الأنبياء وإمامهم.</li>
+            <li>معجزاته الباهرة كحادثة انشقاق القمر.</li>
+            <li>أنه خاتم المرسلين وأمته خير الأمم.</li>
+          </ul>
+        </div>
+        <div class="distinction-col">
+          <h3 style="color: var(--tertiary);">ثالثاً: دائرة الاقتداء الواجب</h3>
+          <ul>
+            <li>الإيمان والتوحيد الخالص لله تعالى.</li>
+            <li>مكارم الأخلاق: الصدق، الأمانة، الرحمة، الصبر، الرفق.</li>
+            <li>السنن والآداب اليومية، وحسن العشرة مع الأهل والناس.</li>
+            <li>التواضع والزهد والبذل والثقة بالله في الشدائد.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Classification Lab -->
+      <div class="lab-panel">
+        <div class="lab-header">
+          <div>
+            <h3 style="font-size: 1.45rem;">تدريب التمييز: من خصائصه أم من مواطن الاقتداء؟</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              صنّف كل مسألة وردت في الرسالة إلى قسمها الصحيح لتثبيت الفهم.
+            </p>
+          </div>
+          <div style="display: flex; align-items: center; gap: var(--space-sm);">
+            <span id="lab-score-badge" class="badge-emerald">النتيجة: ٠ / ٨</span>
+            <button type="button" class="btn btn-secondary" onclick="resetLab()">إعادة التدريب</button>
+          </div>
+        </div>
+
+        <div id="lab-items-container" class="lab-items-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: POETRY & COLOPHON -->
+    <section id="section-poetry" aria-labelledby="heading-poetry">
+      <div class="verse-panel">
+        <span class="kicker">مطلع الرسالة وخاتمتها</span>
+        <h2 id="heading-poetry" class="section-heading">أبياتُ المديح <em>وخاتمة الطالب</em></h2>
+        <p style="color: var(--on-surface-variant);">
+          افتُتحت الرسالة بهذه الأبيات الأربعة في فضل النبي المصطفى ﷺ وأمته، واختُتمت بدعاء خالص لطلب العلم والاقتداء:
+        </p>
+
+        <div class="poetry-grid">
+          <div class="bayt">
+            <span class="bayt-hemistich">آياتُ أحمدَ لا تحدُّ لواصفِ</span>
+            <span class="bayt-hemistich second">ولَوَ انَّه أُمليْ وعاش دهورَا</span>
+          </div>
+          <div class="bayt">
+            <span class="bayt-hemistich">بشراكمُ يا أمة المختار في</span>
+            <span class="bayt-hemistich second">يوم القيامة جنةً وحريرَا</span>
+          </div>
+          <div class="bayt">
+            <span class="bayt-hemistich">فُضِّلتمُ حقًّا بأشرف مرسَلٍ</span>
+            <span class="bayt-hemistich second">خير البرية باديًا وحضورَا</span>
+          </div>
+          <div class="bayt">
+            <span class="bayt-hemistich">صلى عليه الله ربي دائمًا</span>
+            <span class="bayt-hemistich second">ما دامت الدنيا وزاد كثيرَا</span>
+          </div>
+        </div>
+
+        <div class="detail-subbox" style="background: var(--surface-white);">
+          <span class="detail-subbox-label">من خاتمة الرسالة</span>
+          <p>
+            «وختاماً، هذا ما يسّر الله تعالى لي جمعه من صفات نبينا محمد صلى الله عليه وسلم، وهذا عمل هو تدريب لي على القراءة والكتابة والاجتهاد في طريق الاستفادة والإفادة. أسأل الله تعالى أن ينفعني بهذه الرسالة وأن ينفع بها غيري، وأن أقتدي بنبيي محمد صلى الله عليه وسلم وبصفاته الحميدة، وأن يجعلها فعل خير وبداية مشوار في طريق العلم والتعليم.»
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon-footer">
+      <p>
+        المصدر: رسالة «من صفات الرسول محمد صلى الله عليه وسلم» — إعداد الطالب لخضر بلحسن — من منشورات ومطبوعات جمعية الشهاب الساحلي (السواحلية، ٠٧ شعبان ١٤٤٦ هـ / ٠٦ فيفري ٢٠٢٥ م — مكتبة نور).
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    const physicalTraits = [
+      {
+        id: `color`,
+        name: `لونه`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `كان ﷺ أزهر اللون؛ أي أبيض مشرقاً مستنيراً، ليس بالأبيض شديد البياض، ولا بالأدهم؛ أي ليس بأسود اللون.`,
+        glossary: `الأزهر: الأبيض المستنير المشرق. الأدهم: الأسود أو شديد السمرة.`,
+        hadith: ``
+      },
+      {
+        id: `face`,
+        name: `وجهه`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `كان عليه الصلاة والسلام أملس الوجه مستوياً، غير مستدير تمام الاستدارة، بل كالشمس والقمر في إشراقة الوجه والضياء.`,
+        glossary: ``,
+        hadith: ``
+      },
+      {
+        id: `forehead`,
+        name: `جبينه`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `كان جبينه عليه الصلاة والسلام واسعاً يمتد طولاً وعرضاً، فسِعة الجبين من الصفات المحمودة.`,
+        glossary: ``,
+        hadith: ``
+      },
+      {
+        id: `eyebrows`,
+        name: `حاجباه`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `كانا مقوّسين الشكل، قويّين، متصلين اتصالاً خفيفاً لا يُرى إلا في السفر بسبب الغبار.`,
+        glossary: ``,
+        hadith: ``
+      },
+      {
+        id: `eyes`,
+        name: `عيناه`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `كانتا واسعتين جميلتين، مشربتين بالحمرة، شديدتي سواد الحدقة، برموش طويلة.`,
+        glossary: `مشربتان بالحمرة: أي فيهما عروق حمراء رقاق في البياض، وهي من علامات الجمال والمهابة.`,
+        hadith: ``
+      },
+      {
+        id: `nose`,
+        name: `أنفه`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `كان أنفه مستقيم الشكل، طويلاً من وسطه مع ارتفاع يسير، ودقيق الأرنبة.`,
+        glossary: `الأرنبة: ما لان من طرف الأنف ومقدّمه.`,
+        hadith: ``
+      },
+      {
+        id: `cheeks`,
+        name: `خدّاه`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `كان النبي ﷺ صلب الخدّين، وكان يظهر بياضهما عندما يسلّم في الصلاة عن اليمين وعن الشمال.`,
+        glossary: ``,
+        hadith: `ورد عن عمّار بن ياسر رضي الله عنه أنه قال: «كان رسول الله ﷺ يسلّم عن يمينه وعن يساره حتى يُرى بياض خدّه».`
+      },
+      {
+        id: `mouth`,
+        name: `فمه وأسنانه`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `كان ﷺ أشنب الأسنان، بيضاء اللون مفرّقةً بين الثنايا والرباعيات، وكان فمه واسعاً جميلاً، وشفتاه من أحسن وألطف الشفاه شكلاً.`,
+        glossary: `أشنب الأسنان: أي فيها تحديد ورقة وبريق. الثنايا والرباعيات: الأسنان الأمامية وما يليها.`,
+        hadith: ``
+      },
+      {
+        id: `saliva`,
+        name: `ريقه المبارك`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `أكرم الله نبيه ببركة في ريقه الشريف ظهرت في شفاء عيني علي بن أبي طالب رضي الله عنه يوم خيبر.`,
+        glossary: ``,
+        hadith: `أخرج الإمام مسلم في صحيحه عن سلمة بن الأكوع رضي الله عنه: «فجئت بعليّ أقوده وهو أرمد، حتى أتيت به رسول الله ﷺ، فبسق في عينيه فبرأ».`
+      },
+      {
+        id: `beard`,
+        name: `لحيته`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `كان عليه الصلاة والسلام حَسَن وكثّ اللحية، وكانت عنفقته ظاهرة، وما حول لحيته مثل بياض اللؤلؤ، وكان يحسّنها ويضع عليها الطيب ويدهن رأسه ويسرّح لحيته.`,
+        glossary: `كثّ اللحية: كثيرة منابت الشعر. العنفقة: الشعر النابت بين الشفة السفلى والذقن.`,
+        hadith: `ثبت في صحيح البخاري عن عبد الله بن بسر في وصف النبي ﷺ: «كان في عنفقته شعرات بيض».`
+      },
+      {
+        id: `head_size`,
+        name: `رأسه`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `كان رأسه عليه الصلاة والسلام ضخماً عظيماً متناسباً مع منكبيه وبنيته.`,
+        glossary: ``,
+        hadith: ``
+      },
+      {
+        id: `hair`,
+        name: `شَعره`,
+        zone: `head`,
+        zoneLabel: `الرأس والوجه`,
+        desc: `كان شديد السواد، ليس بالشعر المجعّد ولا المسترسل، بل على هيئة المتمشّط، طوله إلى نصف أذنيه أو شحمة أذنيه، قليل الشيب، يفرقه من وسط رأسه ويتعاهده بالتمشيط.`,
+        glossary: ``,
+        hadith: `جاء في وصف شَعره عليه الصلاة والسلام: «كثير شعر الرأس راجله».`
+      },
+      {
+        id: `neck`,
+        name: `عنقه ورقبته`,
+        zone: `torso`,
+        zoneLabel: `العنق والجذع`,
+        desc: `كانت رقبته فيها طول معتدل وإشراق يجمع بين صفاء الفضة وحمرة الذهب.`,
+        glossary: ``,
+        hadith: `ذكر علي بن أبي طالب رضي الله عنه أن عنق النبي ﷺ «كإبريق الفضة»، وورد عن عائشة رضي الله عنها أنه «لم يكن طويلاً ولا قصيراً، كبياض الفضة وحمرة الذهب».`
+      },
+      {
+        id: `shoulders`,
+        name: `منكباه وخاتم النبوة`,
+        zone: `torso`,
+        zoneLabel: `العنق والجذع`,
+        desc: `كان عريضاً ما بين المنكبين (عريض أعلى الظهر والصدر)، عظيم الكتفين عريضهما، كثيف شعر المنكبين، وبين كتفيه خاتم النبوة.`,
+        glossary: `المنكب: الموضع الذي يجمع بين الكتف والعَضُد.`,
+        hadith: `ورد عن أبي زيد الأنصاري رضي الله عنه أنه مسح ظهر النبي ﷺ فوقع خاتم النبوة بين إصبعيه، فسُئل عنه فقال: «شعرات بين كتفيه».`
+      },
+      {
+        id: `underarms`,
+        name: `إبطاه`,
+        zone: `torso`,
+        zoneLabel: `العنق والجذع`,
+        desc: `كان ﷺ أبيض الإبطين نقياً، يظهر ذلك عند مجافاة عضديه في السجود.`,
+        glossary: `الوضَح: البياض والنقاء.`,
+        hadith: `ثبت في الصحيح في وصفه ﷺ: «كان رسول الله ﷺ إذا سجد يجنّح في سجوده حتى يُرى وضَح إبطيه».`
+      },
+      {
+        id: `chest`,
+        name: `صدره`,
+        zone: `torso`,
+        zoneLabel: `العنق والجذع`,
+        desc: `كان عليه الصلاة والسلام عريض وممتلئ الصدر، ليس بالسمين ولا النحيل، وعلى أعلى صدره شعر دون الثديين والبطن.`,
+        glossary: ``,
+        hadith: ``
+      },
+      {
+        id: `belly`,
+        name: `بطنه`,
+        zone: `torso`,
+        zoneLabel: `العنق والجذع`,
+        desc: `لم يكن النبي عليه الصلاة والسلام كبير البطن، بل كان مستوي الصدر والبطن متناسق الخلق.`,
+        glossary: `الثُّجلة: كِبر البطن واسترخاؤه.`,
+        hadith: `ورد عن أم معبد رضي الله عنها في وصفه ﷺ: «لم تعِبْه ثُجلةٌ».`
+      },
+      {
+        id: `navel`,
+        name: `سُرّته ولبّته`,
+        zone: `torso`,
+        zoneLabel: `العنق والجذع`,
+        desc: `كان متصلاً ما بين السُّرة واللبّة بخطّ دقيق من الشَّعر.`,
+        glossary: `اللبّة: المنحر، وهو النقرة الواقعة فوق الصدر تحت العنق.`,
+        hadith: ``
+      },
+      {
+        id: `arms`,
+        name: `ذراعاه`,
+        zone: `limbs`,
+        zoneLabel: `الأطراف والمفاصل`,
+        desc: `كان عليه الصلاة والسلام طويل الذراعين.`,
+        glossary: ``,
+        hadith: ``
+      },
+      {
+        id: `palms`,
+        name: `كفّاه`,
+        zone: `limbs`,
+        zoneLabel: `الأطراف والمفاصل`,
+        desc: `كان واسع الكفّ ممتلئاً، ومع ضخامتها كانت ناعمةً ليّنةً لا يُضاهيها حرير في اللين.`,
+        glossary: `الديباجة: الثوب المتخذ من الحرير النفيس.`,
+        hadith: `أخرج الإمام مسلم عن أنس بن مالك رضي الله عنه: «ولا مسستُ ديباجةً ولا حريرةً ألينَ من كفّ رسول الله ﷺ».`
+      },
+      {
+        id: `fingers`,
+        name: `أصابعه`,
+        zone: `limbs`,
+        zoneLabel: `الأطراف والمفاصل`,
+        desc: `كان ﷺ طويل الأصابع، غير منعقدة؛ أي ليست قصيرة ولا متداخلة المفاصل.`,
+        glossary: ``,
+        hadith: ``
+      },
+      {
+        id: `knees_shins`,
+        name: `ركبتاه وساقاه`,
+        zone: `limbs`,
+        zoneLabel: `الأطراف والمفاصل`,
+        desc: `عُرف ﷺ بضخامة ركبتيه ومفاصله مما يدل على قوته، وكان أبيض الساقين.`,
+        glossary: `الوبيص: البريق وبياض الساقين.`,
+        hadith: `ثبت في صحيح البخاري عن وهب بن عبد الله رضي الله عنه: «خرج رسول الله ﷺ كأني أنظر إلى وبيص ساقيه».`
+      },
+      {
+        id: `feet`,
+        name: `قدماه`,
+        zone: `limbs`,
+        zoneLabel: `الأطراف والمفاصل`,
+        desc: `كان النبي عليه الصلاة والسلام مرتفع القدم ما بين أولها وآخرها (له أخمص مرتفع)، ليس فيهما تكسّر، وكان غليظ الأصابع والراحة.`,
+        glossary: ``,
+        hadith: ``
+      },
+      {
+        id: `stature`,
+        name: `قامته وطوله`,
+        zone: `general`,
+        zoneLabel: `الهيئة العامة`,
+        desc: `كان النبي ﷺ مربوع القامة، ليس بالطويل البائن ولا بالقصير، إلا أنه كان أقرب إلى الطول، حسن الجسم متناسب الأعضاء.`,
+        glossary: `مربوع القامة: معتدل الطول بين الطويل والقصير.`,
+        hadith: ``
+      },
+      {
+        id: `sweat`,
+        name: `عَرَقُه وطيب ريحه`,
+        zone: `general`,
+        zoneLabel: `الهيئة العامة`,
+        desc: `كان عَرَقُ النبي ﷺ كاللؤلؤ، صافياً أبيض اللون، رائحته أطيب من المسك والعنبر.`,
+        glossary: ``,
+        hadith: `ثبت في صحيح البخاري عن أنس بن مالك رضي الله عنه: «ما شممتُ عنبراً قط ولا مسكاً ولا شيئاً أطيب من ريح رسول الله ﷺ، ولا مسستُ شيئاً قط ديباجاً ولا حريراً ألين مسّاً من رسول الله ﷺ».`
+      },
+      {
+        id: `proportion`,
+        name: `تناسق الأعضاء`,
+        zone: `general`,
+        zoneLabel: `الهيئة العامة`,
+        desc: `امتاز ﷺ بكمال اعتدال الخلقة؛ فلا طُول يباعد بين أعضائه ولا قِصر يجمعها، بل اعتدال يجمع بين القوة البدنية والبهاء الجسدي.`,
+        glossary: ``,
+        hadith: `خلاصة أوصاف الصحابة وأم معبد التي ختم بها المؤلف قسم الصفات الخَلقية.`
+      }
+    ];
+
+    const moralPillars = [
+      {
+        id: `honesty`,
+        title: `الصدق والأمانة`,
+        category: `character`,
+        catLabel: `الثبات والصدق`,
+        summary: `كان النبي ﷺ أكثر الناس صدقاً، وعُرف بين قومه قبل البعثة بلقب «الأمين» دون أن يشك أحد في صدقه أو أمانته.`,
+        examples: `حكّموه في وضع الحجر الأسود عند بناء الكعبة، وتزوج أم المؤمنين خديجة بنت خويلد رضي الله عنها لما رأت من أمانته في التجارة وصدقه. وبعد البعثة أدّى الرسالة كاملة وتحمل المشقة، وبقيت قريش تودع أماناتها عنده حتى الهجرة.`,
+        quote: `سأل هرقلُ عظيمُ الروم عن صدقه فاستحال كذبه على الله لأنه لم يكذب على الناس قط. وقال ابن القيم رحمه الله: «أصدق الناس لهجةً، هذا مما أقرّ له به أعداؤه المحاربون له، ولم يجرّب عليه أحد من أعدائه كذبةً واحدة قط».`
+      },
+      {
+        id: `mercy`,
+        title: `الرحمة`,
+        category: `social`,
+        catLabel: `المعاملة والأسرة`,
+        summary: `كان ﷺ رحيماً بأمته، يتوجه إلى الله تعالى بالدعاء للمسلمين بالنجاة باكياً، وأمر بالشفقة على الضعفاء والأطفال والنساء.`,
+        examples: `نهى عن كثرة السؤال عن الأمور المسكوت عنها رحمةً بالأمة لئلا تُفرض عليهم فيعجزوا عنها. وكان رحيماً بالمرأة فأوصى بها خيراً وتحمّل كثرة كلام النساء معه، ورحيماً بالأطفال يشفق عليهم ويقبّلهم ويتحبب إليهم.`,
+        quote: `«وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ» — مظاهر رحمته شملت الصغير والكبير، الرجل والمرأة.`
+      },
+      {
+        id: `smiling`,
+        title: `التبسّم وقلة الضحك`,
+        category: `social`,
+        catLabel: `المعاملة والأسرة`,
+        summary: `كان النبي ﷺ دائم التبسم في وجوه أصحابه وأهله، قليل الضحك، يجمع بين البشر والوقار.`,
+        examples: `يمزح مع أصحابه بحب ولطف دون إفراط في القهقهة أو صخب، مما يجعل مجلسه مأنوساً مهيباً في آنٍ واحد.`,
+        quote: `أخرج الإمام البخاري عن أم المؤمنين عائشة رضي الله عنها أنها قالت: «ما رأيتُ النبي ﷺ مستجمعاً قط ضاحكاً حتى أرى منه لهواته، إنما كان يتبسّم».`
+      },
+      {
+        id: `gentleness`,
+        title: `الرِّفق واللين`,
+        category: `social`,
+        catLabel: `المعاملة والأسرة`,
+        summary: `كان عليه الصلاة والسلام سهلاً لطيف المعاشرة في جميع أقواله وأفعاله، يدعو إلى الرفق ويمتدح من اتصف به.`,
+        examples: `عدّه النبي ﷺ سبباً لكل خير وزينةً لكل عمل، ونبّه إلى أن غياب الرفق يُفسد الأمر ويشينه.`,
+        quote: `ثبت في الصحيح عن عائشة رضي الله عنها أن النبي ﷺ قال: «إن الله رفيق يحب الرفق في الأمر كله»، وقال: «إن الرفق لا يكون في شيء إلا زانه، ولا يُنزع من شيء إلا شانه».`
+      },
+      {
+        id: `asceticism`,
+        title: `الزُّهد`,
+        category: `character`,
+        catLabel: `الثبات والصدق`,
+        summary: `كان ﷺ أكثر الناس زهداً في الحياة الدنيا؛ اكتفى منها بتبليغ رسالته راضياً بحياته، ولم يترك مالاً بعد وفاته.`,
+        examples: `كان يكتفي بالتمر والماء في كثير من الأحيان، ويأكل خبز الشعير، ولم يكن يتكلف في لباسه ولا مطعمه.`,
+        quote: `ثبت في صحيح البخاري عن أم المؤمنين عائشة رضي الله عنها: «لقد تُوفي النبي ﷺ وما في رفّي من شيء يأكله ذو كبد إلا شطر شعير في رفٍّ لي، فأكلتُ منه حتى طال عليّ، فكلتُه ففني».`
+      },
+      {
+        id: `patience`,
+        title: `الصَّبر`,
+        category: `character`,
+        catLabel: `الثبات والصدق`,
+        summary: `صبر النبي ﷺ صبراً عظيماً على أذى المشركين والمنافقين وعلى فَقْد الأولاد والأحباب في سبيل تبليغ الرسالة.`,
+        examples: `صبر على اتهامهم له بالكذب والسحر والكهانة، وصبر على وفاة عمه أبي طالب وزوجته خديجة، ووفاة جميع أولاده في حياته إلا فاطمة، واستشهاد عمه حمزة بن عبد المطلب.`,
+        quote: `ثبت عن ابن مسعود رضي الله عنه: «بينما النبي ﷺ ساجد وحوله ناس من قريش، جاء عقبة بن أبي معيط بسلى جزور فقذفه على ظهر النبي ﷺ، فلم يرفع رأسه، فجاءت فاطمة عليها السلام فأخذته من ظهره ودعت على من صنع».`
+      },
+      {
+        id: `generosity`,
+        title: `الكرم والبَذْل`,
+        category: `social`,
+        catLabel: `المعاملة والأسرة`,
+        summary: `عُرف ﷺ بكرمه وجوده، وخاصة في شهر رمضان، فكان كثير التصدّق على الفقراء والمساكين.`,
+        examples: `ينفق كل ما معه من مال في سبيل الله، ويؤثر الناس على نفسه وإن لم يجد ما يأكله، ويعطي تأليفاً لقلوب الداخلين في الإسلام وتشريعاً للأمة.`,
+        quote: `كان إنفاقه وبذله في رمضان وفي سائر الأوقات مضرب المثل في السخاء والجود.`
+      },
+      {
+        id: `courage`,
+        title: `الشجاعة`,
+        category: `character`,
+        catLabel: `الثبات والصدق`,
+        summary: `كان ﷺ المثل الأعلى في الشجاعة وثبات القلب عند مقابلة الأعداء، لا يخاف أحداً ما دام على حق.`,
+        examples: `خالف قريشاً في عبادتهم فلم يسجد لصنم قط، وزادت شجاعته بعد البعثة؛ فثبّت أبا بكر في الهجرة مذكّراً إياه بالتوكل على الله، وتقدّم أصحابه في الغزوات يحمل سيفه ولم يفر قط رغم الجروح.`,
+        quote: `كان يزداد قوةً وشجاعةً كلما اشتد أذى المشركين، مع هدوء النفس وسكون القلب.`
+      },
+      {
+        id: `marriage`,
+        title: `حُسن العِشرة الزوجية`,
+        category: `social`,
+        catLabel: `المعاملة والأسرة`,
+        summary: `كان ﷺ خير الناس لأهله؛ أدار بيوته بالحكمة والمودة والعدل والحرص على إدخال البهجة إلى قلوب زوجاته.`,
+        examples: `سابق عائشة رضي الله عنها، وكان يؤانس أهله قبل النوم، ويقرع بين زوجاته في السفر واصطحبهن جميعاً في حجة الوداع، ويعلمهن الدين والذكر دون تشدد، ولا يوقظ إحداهن من نومها دون سبب، ويغار عليهن.`,
+        quote: `جمع في بيته بين الرفق والمودة والعدل والقيادة التربوية الراشدة.`
+      },
+      {
+        id: `trust`,
+        title: `الثقة بالله تعالى`,
+        category: `character`,
+        catLabel: `الثبات والصدق`,
+        summary: `كان ﷺ شديد الثقة بالله في أصعب المواقف، ذا إرادة قوية وحرص تام على التمسك بالحق.`,
+        examples: `كان يخرج إلى الأسواق ومواسم التجمعات ليدعو الناس إلى عبادة الله وحده، واثقاً أن الله يحميه ويحفظه من كل شر.`,
+        quote: `كانت ثقته بالله خير مُعين له عند الشدائد والمصاعب حتى أتم الله به الدين.`
+      }
+    ];
+
+    const sacredNames = [
+      {
+        id: `muhammad`,
+        word: `مُحَمَّد`,
+        role: `المحمود في الأرض والسماء`,
+        source: `القرآن الكريم وصحيح مسلم`,
+        meaning: `اسم علَم منقول من صيغة المبالغة في الحمد؛ لكثرة خصاله المحمودة ﷺ في الخلق والخُلُق، وقد ورد صريحاً في القرآن الكريم وفي حديث جبير بن مطعم رضي الله عنه.`
+      },
+      {
+        id: `ahmad`,
+        word: `أَحْمَد`,
+        role: `الأكثر حمداً لله تعالى`,
+        source: `القرآن الكريم وصحيح مسلم`,
+        meaning: `أحمدُ الناس لربه تعالى وأحقه بالثناء، وهو الاسم الذي بشّر به عيسى عليه السلام وورد في القرآن والسنة الصحيحة.`
+      },
+      {
+        id: `almahi`,
+        word: `المَاحِي`,
+        role: `يمحو الله به الكفر`,
+        source: `حديث جبير بن مطعم — صحيح مسلم`,
+        meaning: `قال ﷺ: «وأنا الماحي الذي يمحو الله بيَ الكفر»؛ أي أن الله أذهب برسالته ظلمات الشرك والكفر وأظهر دين الحق.`
+      },
+      {
+        id: `alhashir`,
+        word: `الحَاشِر`,
+        role: `يُحشر الناس على قدميه`,
+        source: `حديث جبير بن مطعم — صحيح مسلم`,
+        meaning: `قال ﷺ: «وأنا الحاشر الذي يُحشر الناس على قدميّ»؛ أي يُبعثون يوم القيامة على أثره وإمامته باعتباره آخر الرسل.`
+      },
+      {
+        id: `alaqib`,
+        word: `العَاقِب`,
+        role: `الذي ليس بعده نبي`,
+        source: `حديث جبير بن مطعم — صحيح مسلم`,
+        meaning: `قال ﷺ: «وأنا العاقب الذي ليس بعده أحد»؛ أي الخاتم الذي جاء في عقب الأنبياء جميعاً فأتم النبوة وأغلق بابها.`
+      }
+    ];
+
+    const labCases = [
+      {
+        id: `c1`,
+        text: `وجوب صلاة الضحى وصلاة الوتر والتهجد والسواك`,
+        correct: `special`,
+        reason: `من خصائصه ﷺ؛ فقد فُرضت عليه هذه العبادات دون أمته (وهي للأمة سنن مؤكدة ومستحبات).`
+      },
+      {
+        id: `c2`,
+        text: `الرفق واللين في القول والعمل ومعاشرة الناس`,
+        correct: `emulate`,
+        reason: `مما يُقتدى به ﷺ؛ فقد دعا الناس إليه وقال: «إن الرفق لا يكون في شيء إلا زانه».`
+      },
+      {
+        id: `c3`,
+        text: `الزواج بأكثر من أربع نسوة وحرمة نكاح أزواجه من بعده`,
+        correct: `special`,
+        reason: `من خصائصه ﷺ التشريعية التي نصّت الرسالة على استثنائها من الاقتداء.`
+      },
+      {
+        id: `c4`,
+        text: `الصدق في الحديث وأداء الأمانات إلى أصحابها`,
+        correct: `emulate`,
+        reason: `مما يُقتدى به ﷺ؛ وهو أصل مكارم الأخلاق التي بُعث ليتممها.`
+      },
+      {
+        id: `c5`,
+        text: `عدم الانقطاع عن الصيام (الوصال) وعدم الإرث`,
+        correct: `special`,
+        reason: `من خصائصه ﷺ؛ فقد اختُصّ بعدم التوريث وعدم الأخذ من الصدقة وبالوصال في الصوم.`
+      },
+      {
+        id: `c6`,
+        text: `التواضع وخدمة أهل البيت وحب المساكين وعيادة المريض`,
+        correct: `emulate`,
+        reason: `مما يُقتدى به ﷺ في السلوك اليومي وتهذيب النفس.`
+      },
+      {
+        id: `c7`,
+        text: `الشفاعة العظمى ودخوله الجنة قبل سائر أهلها`,
+        correct: `special`,
+        reason: `من خصائصه الأخروية التي أكرمه الله بها دون غيره يوم القيامة.`
+      },
+      {
+        id: `c8`,
+        text: `الثقة بالله تعالى والصبر عند الشدائد والمصاعب`,
+        correct: `emulate`,
+        reason: `مما يُقتدى به ﷺ؛ فالتوكل والصبر ركيزتان في سيرته للعمل بهما.`
+      }
+    ];
+
+    let activeZone = `all`;
+    let activeTraitId = `color`;
+    let activeMoralCat = `all`;
+    let activeMoralId = `honesty`;
+    let activeNameId = `muhammad`;
+    let isCornerstonePlaced = false;
+    const labAnswers = {};
+
+    function toArabicDigits(num) {
+      const digits = [`٠`, `١`, `٢`, `٣`, `٤`, `٥`, `٦`, `٧`, `٨`, `٩`];
+      return String(num).replace(/\d/g, function (d) {
+        return digits[Number(d)];
+      });
+    }
+
+    function setPhysicalZone(zone) {
+      activeZone = zone;
+
+      document.querySelectorAll(`[data-zone]`).forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.zone === zone);
+      });
+
+      const svgZones = [`head`, `torso`, `limbs`, `general`];
+      svgZones.forEach(function (z) {
+        const el = document.getElementById(`svg-zone-${z}`);
+        if (el) {
+          el.classList.toggle(`is-active`, zone === `all` ? z === `head` : zone === z);
+        }
+      });
+
+      const filtered = zone === `all`
+        ? physicalTraits
+        : physicalTraits.filter(function (t) { return t.zone === zone; });
+
+      if (filtered.length > 0 && !filtered.some(function (t) { return t.id === activeTraitId; })) {
+        activeTraitId = filtered[0].id;
+      }
+
+      renderPhysicalPills(filtered);
+      renderPhysicalDetail();
+    }
+
+    function selectPhysicalTrait(id) {
+      activeTraitId = id;
+      const filtered = activeZone === `all`
+        ? physicalTraits
+        : physicalTraits.filter(function (t) { return t.zone === activeZone; });
+      renderPhysicalPills(filtered);
+      renderPhysicalDetail();
+    }
+
+    function stepPhysicalTrait(delta) {
+      const filtered = activeZone === `all`
+        ? physicalTraits
+        : physicalTraits.filter(function (t) { return t.zone === activeZone; });
+      if (filtered.length === 0) return;
+      let idx = filtered.findIndex(function (t) { return t.id === activeTraitId; });
+      if (idx === -1) idx = 0;
+      const nextIdx = (idx + delta + filtered.length) % filtered.length;
+      selectPhysicalTrait(filtered[nextIdx].id);
+    }
+
+    function renderPhysicalPills(list) {
+      const container = document.getElementById(`physical-pills`);
+      if (!container) return;
+      container.innerHTML = list.map(function (t) {
+        const globalIndex = physicalTraits.findIndex(function (item) { return item.id === t.id; }) + 1;
+        const isSel = t.id === activeTraitId ? `is-selected` : ``;
+        return `<button type="button" class="trait-pill ${isSel}" onclick="selectPhysicalTrait('${t.id}')">
+          <span class="trait-num">${toArabicDigits(globalIndex)}.</span>
+          <span>${t.name}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderPhysicalDetail() {
+      const trait = physicalTraits.find(function (t) { return t.id === activeTraitId; }) || physicalTraits[0];
+      const globalIndex = physicalTraits.findIndex(function (t) { return t.id === trait.id; }) + 1;
+
+      const titleEl = document.getElementById(`detail-title`);
+      const badgeEl = document.getElementById(`detail-zone-badge`);
+      const indexEl = document.getElementById(`detail-index`);
+      const descEl = document.getElementById(`detail-desc`);
+      const glossBox = document.getElementById(`detail-glossary-box`);
+      const glossEl = document.getElementById(`detail-glossary`);
+      const hadithBox = document.getElementById(`detail-hadith-box`);
+      const hadithEl = document.getElementById(`detail-hadith`);
+
+      if (titleEl) titleEl.textContent = trait.name;
+      if (badgeEl) badgeEl.textContent = trait.zoneLabel;
+      if (indexEl) indexEl.textContent = `${toArabicDigits(globalIndex)} / ${toArabicDigits(physicalTraits.length)}`;
+      if (descEl) descEl.textContent = trait.desc;
+
+      if (glossBox && glossEl) {
+        if (trait.glossary) {
+          glossBox.style.display = `block`;
+          glossEl.textContent = trait.glossary;
+        } else {
+          glossBox.style.display = `none`;
+        }
+      }
+
+      if (hadithBox && hadithEl) {
+        if (trait.hadith) {
+          hadithBox.style.display = `block`;
+          hadithEl.textContent = trait.hadith;
+        } else {
+          hadithBox.style.display = `none`;
+        }
+      }
+    }
+
+    function renderPhysicalTable() {
+      const tbody = document.getElementById(`physical-table-body`);
+      if (!tbody) return;
+      tbody.innerHTML = physicalTraits.map(function (t, i) {
+        const extra = [t.hadith, t.glossary].filter(Boolean).join(` — `) || `وصف مستخلص من مجموع الروايات`;
+        return `<tr>
+          <td><strong>${toArabicDigits(i + 1)}. ${t.name}</strong></td>
+          <td>${t.zoneLabel}</td>
+          <td>${t.desc}</td>
+          <td>${extra}</td>
+        </tr>`;
+      }).join(``);
+    }
+
+    function setMoralCategory(cat) {
+      activeMoralCat = cat;
+      document.querySelectorAll(`[data-mcat]`).forEach(function (btn) {
+        btn.classList.toggle(`is-active`, btn.dataset.mcat === cat);
+      });
+
+      const list = cat === `all`
+        ? moralPillars
+        : moralPillars.filter(function (m) { return m.category === cat; });
+
+      if (list.length > 0 && !list.some(function (m) { return m.id === activeMoralId; })) {
+        activeMoralId = list[0].id;
+      }
+
+      renderMoralGrid(list);
+      renderMoralDetail();
+    }
+
+    function selectMoral(id) {
+      activeMoralId = id;
+      const list = activeMoralCat === `all`
+        ? moralPillars
+        : moralPillars.filter(function (m) { return m.category === activeMoralCat; });
+      renderMoralGrid(list);
+      renderMoralDetail();
+    }
+
+    function renderMoralGrid(list) {
+      const grid = document.getElementById(`virtues-grid`);
+      if (!grid) return;
+      grid.innerHTML = list.map(function (m) {
+        const activeClass = m.id === activeMoralId ? `is-active` : ``;
+        return `<button type="button" class="virtue-btn ${activeClass}" onclick="selectMoral('${m.id}')">
+          <span class="virtue-btn-title">${m.title}</span>
+          <span class="virtue-btn-tag">${m.catLabel}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderMoralDetail() {
+      const item = moralPillars.find(function (m) { return m.id === activeMoralId; }) || moralPillars[0];
+      const titleEl = document.getElementById(`moral-title`);
+      const badgeEl = document.getElementById(`moral-cat-badge`);
+      const sumEl = document.getElementById(`moral-summary`);
+      const exEl = document.getElementById(`moral-examples`);
+      const qEl = document.getElementById(`moral-quote`);
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (badgeEl) badgeEl.textContent = item.catLabel;
+      if (sumEl) sumEl.textContent = item.summary;
+      if (exEl) exEl.textContent = item.examples;
+      if (qEl) qEl.textContent = item.quote;
+    }
+
+    function selectSacredName(id) {
+      activeNameId = id;
+      renderNamesRow();
+      renderNameDetail();
+    }
+
+    function renderNamesRow() {
+      const row = document.getElementById(`names-row`);
+      if (!row) return;
+      row.innerHTML = sacredNames.map(function (n) {
+        const cls = n.id === activeNameId ? `is-active` : ``;
+        return `<button type="button" class="name-card ${cls}" onclick="selectSacredName('${n.id}')">
+          <span class="name-card-word">${n.word}</span>
+          <span class="name-card-role">${n.role}</span>
+        </button>`;
+      }).join(``);
+    }
+
+    function renderNameDetail() {
+      const item = sacredNames.find(function (n) { return n.id === activeNameId; }) || sacredNames[0];
+      const titleEl = document.getElementById(`name-detail-title`);
+      const srcEl = document.getElementById(`name-detail-source`);
+      const meanEl = document.getElementById(`name-detail-meaning`);
+
+      if (titleEl) titleEl.textContent = item.word;
+      if (srcEl) srcEl.textContent = item.source;
+      if (meanEl) meanEl.textContent = item.meaning;
+    }
+
+    function toggleCornerstone() {
+      isCornerstonePlaced = !isCornerstonePlaced;
+      const brick = document.getElementById(`cornerstone-brick`);
+      const btn = document.getElementById(`brick-toggle-btn`);
+      const status = document.getElementById(`brick-status-text`);
+
+      if (brick) {
+        brick.classList.toggle(`is-placed`, isCornerstonePlaced);
+        brick.classList.toggle(`is-missing`, !isCornerstonePlaced);
+      }
+      if (btn) {
+        btn.textContent = isCornerstonePlaced ? `إعادة عرض الموضع قبل الإتمام` : `وضع اللبِنة وإتمام البنيان`;
+      }
+      if (status) {
+        status.textContent = isCornerstonePlaced
+          ? `اكتمل البنيان ببعثة خاتم النبيين ﷺ، فلا نبي بعده كما جاء في الصحيح.`
+          : `البنيان في غاية الحسن والجمال، والناس يتعجبون من موضع اللبِنة الباقي.`;
+      }
+    }
+
+    function answerLab(caseId, choice) {
+      labAnswers[caseId] = choice;
+      renderLab();
+    }
+
+    function resetLab() {
+      Object.keys(labAnswers).forEach(function (k) {
+        delete labAnswers[k];
+      });
+      renderLab();
+    }
+
+    function renderLab() {
+      const container = document.getElementById(`lab-items-container`);
+      const scoreBadge = document.getElementById(`lab-score-badge`);
+      if (!container) return;
+
+      let correctCount = 0;
+      container.innerHTML = labCases.map(function (c, index) {
+        const userAns = labAnswers[c.id];
+        const answered = Boolean(userAns);
+        const isCorrect = answered && userAns === c.correct;
+        if (isCorrect) correctCount++;
+
+        const specialCls = answered && userAns === `special`
+          ? (c.correct === `special` ? `is-chosen-right` : `is-chosen-wrong`)
+          : ``;
+        const emulateCls = answered && userAns === `emulate`
+          ? (c.correct === `emulate` ? `is-chosen-right` : `is-chosen-wrong`)
+          : ``;
+
+        const fbCls = answered ? (isCorrect ? `is-visible is-correct` : `is-visible is-incorrect`) : ``;
+        const fbPrefix = isCorrect ? `إجابة موفّقة: ` : `تنبيه: `;
+
+        return `<div class="lab-item">
+          <div class="lab-item-top">
+            <span class="lab-item-title">${toArabicDigits(index + 1)}. ${c.text}</span>
+            <div class="lab-actions">
+              <button type="button" class="lab-choice ${specialCls}" onclick="answerLab('${c.id}', 'special')">من خصائصه ﷺ</button>
+              <button type="button" class="lab-choice ${emulateCls}" onclick="answerLab('${c.id}', 'emulate')">مما يُقتدى به ﷺ</button>
+            </div>
+          </div>
+          <div class="lab-feedback ${fbCls}">
+            <strong>${answered ? fbPrefix : ``}</strong>${answered ? c.reason : ``}
+          </div>
+        </div>`;
+      }).join(``);
+
+      if (scoreBadge) {
+        scoreBadge.textContent = `النتيجة: ${toArabicDigits(correctCount)} / ${toArabicDigits(labCases.length)}`;
+      }
+    }
+
+    (function init() {
+      setPhysicalZone(`all`);
+      renderPhysicalTable();
+      setMoralCategory(`all`);
+      renderNamesRow();
+      renderNameDetail();
+      renderLab();
+    })();
+  </script>
+</body>
+</html>
